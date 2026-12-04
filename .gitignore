@@ -1,0 +1,7 @@
+# Private CV (contains phone + home address). Add a cleaned assets/resume.pdf instead.
+assets/SIDDHARTHA_SINHA_CV_notSinglePage_updated.pdf
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
