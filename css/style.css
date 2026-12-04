@@ -31,7 +31,7 @@
   --dots: rgba(14, 116, 144, 0.30);   /* dot grid behind the photo */
 
   --radius: 8px;
-  --max-width: 1120px;
+  --max-width: 1440px;
   --header-height: 60px;
 
   color-scheme: light;      /* makes form controls and scrollbars match */
@@ -121,7 +121,8 @@ a {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  /* side padding: 20px on phones, growing to 64px on big screens */
+  padding: 0 clamp(20px, 4vw, 64px);
 }
 
 /* Hidden until a keyboard user presses Tab */
@@ -428,7 +429,7 @@ a {
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.1fr 0.9fr;
     column-gap: 56px;
     padding-top: 96px;
   }
@@ -457,7 +458,7 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6.2vw, 4.5rem);   /* grows with screen width */
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);   /* grows with screen width */
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -487,7 +488,7 @@ a {
 /* Photo on a dot grid, chips floating around it */
 .hero-visual {
   position: relative;
-  width: min(100%, 440px);
+  width: min(100%, 540px);
   aspect-ratio: 1 / 1;
   justify-self: center;
 }
@@ -737,7 +738,7 @@ a {
 
 @media (min-width: 900px) {
   .section {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: minmax(220px, 300px) 1fr;
     gap: 48px;
   }
 
@@ -752,6 +753,19 @@ a {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
   letter-spacing: -0.01em;
   margin-bottom: 24px;
+}
+
+/* Projects: title on top instead of in a side column, so the
+   projects get the full width */
+@media (min-width: 900px) {
+  .section-stacked {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .section-stacked .section-head {
+    position: static;
+  }
 }
 
 /* Keep long text at a comfortable reading width */
@@ -950,6 +964,15 @@ h4 {
 @media (min-width: 640px) {
   .case-split {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* "What's built" + "Key decisions" side by side on big screens */
+@media (min-width: 1100px) {
+  .case-split-wide {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    column-gap: 56px;
   }
 }
 
