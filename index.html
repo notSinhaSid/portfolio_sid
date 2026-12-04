@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Siddhartha Sinha · Backend Developer (PHP / Laravel)</title>
+  <meta name="description" content="Siddhartha Sinha, backend developer in Durgapur, India, working with PHP, Laravel and MySQL. Projects include an HR management system and a multi-tenant applicant tracking system.">
+  <!-- TODO (step 5): Open Graph tags, favicon -->
+
+  <!--
+    Set the theme BEFORE the page draws, so it never flashes the wrong colours.
+    Order: saved choice → system setting → light.
+    It also adds the "js" class, which the CSS uses to hide the mobile menu
+    only when JavaScript is available (so the nav still works without JS).
+  -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Lets keyboard users jump past the header straight to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Siddhartha Sinha</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#publication">Publication</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <!-- Moon icon: shown in light mode -->
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Sun icon: shown in dark mode -->
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero container" aria-labelledby="hero-title">
+      <p class="eyebrow">// backend developer</p>
+
+      <h1 id="hero-title">
+        Siddhartha Sinha
+        <span class="hero-role">Backend Developer · PHP / Laravel</span>
+      </h1>
+
+      <p class="hero-lead">
+        I build backend systems with Laravel and MySQL: role-based access,
+        REST APIs, audit trails, and business rules backed by feature tests.
+      </p>
+
+      <p class="hero-meta">
+        Durgapur, West Bengal, India
+        <!-- TODO: add remote / relocation preference, e.g. "· Open to remote and relocation" -->
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <!-- TODO: add a cleaned resume (no phone / street address) as assets/resume.pdf -->
+        <a class="btn" href="assets/resume.pdf">Resume (PDF)</a>
+        <!-- TODO: confirm GitHub profile URL -->
+        <a class="btn" href="https://github.com/notSinhaSid" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Next steps: About, Skills, Projects, Publication, Contact -->
+
+  </main>
+
+</body>
+</html>

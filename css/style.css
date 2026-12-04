@@ -1,0 +1,327 @@
+/* =========================================================
+   Siddhartha Sinha · Portfolio
+   1. Colours (light + dark)   4. Header
+   2. Base styles              5. Hero
+   3. Layout helpers           6. Buttons
+   ========================================================= */
+
+
+/* ---------- 1. Colours ----------
+   All colours live here. Light is the default;
+   [data-theme="dark"] swaps the values. Change the
+   accent in one place and the whole site follows.     */
+
+:root {
+  --bg:          #fafaf9;   /* page background */
+  --surface:     #ffffff;   /* cards, header */
+  --text:        #1c1917;   /* main text */
+  --muted:       #57534e;   /* secondary text */
+  --border:      #e7e5e4;
+  --accent:      #0e7490;   /* blue-turquoise: links, buttons */
+  --accent-soft: #ecfeff;   /* tinted backgrounds, e.g. tags */
+  --on-accent:   #ffffff;   /* text on top of the accent */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --radius: 8px;
+  --max-width: 760px;
+  --header-height: 60px;
+
+  color-scheme: light;      /* makes form controls and scrollbars match */
+}
+
+[data-theme="dark"] {
+  --bg:          #0b0f12;
+  --surface:     #12181d;
+  --text:        #e6eaed;
+  --muted:       #9aa6ae;
+  --border:      #232d34;
+  --accent:      #22d3ee;
+  --accent-soft: #0e2a31;
+  --on-accent:   #0b0f12;
+
+  color-scheme: dark;
+}
+
+
+/* ---------- 2. Base styles ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Stops the sticky header from covering section titles after a nav click */
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;     /* 17px: comfortable reading size */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Clear keyboard focus ring everywhere. Never remove this. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect users who turn off animations in their OS */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+
+/* ---------- 3. Layout helpers ---------- */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Small monospace label above headings, e.g. "// projects" */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent);
+  margin-bottom: 0.75em;
+}
+
+
+/* ---------- 4. Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--header-height);
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  margin-right: auto;       /* pushes everything else to the right */
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 6px 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  border-radius: 6px;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+/* Shared look for the two header buttons */
+.menu-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;         /* big enough to tap on a phone */
+  padding: 0 12px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  width: 40px;
+  padding: 0;
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Show the moon in light mode, the sun in dark mode */
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun  { display: block; }
+
+/* The Menu button is only needed on small screens with JS on */
+.menu-toggle {
+  display: none;
+}
+
+/* Small screens: nav becomes a drop-down list under the header */
+@media (max-width: 640px) {
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    order: 3;               /* moves the nav onto its own row */
+    width: 100%;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .site-nav a {
+    padding: 10px 8px;
+  }
+
+  /* Hidden until the Menu button opens it */
+  .js .site-nav {
+    display: none;
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+}
+
+
+/* ---------- 5. Hero ---------- */
+
+.hero {
+  padding-top: 96px;
+  padding-bottom: 80px;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);   /* grows with screen width */
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4em;
+}
+
+.hero-role {
+  display: block;
+  margin-top: 0.3em;
+  font-size: clamp(1.125rem, 3.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.hero-lead {
+  max-width: 36em;
+  font-size: 1.125rem;
+}
+
+.hero-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+
+/* ---------- 6. Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
