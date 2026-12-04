@@ -59,6 +59,8 @@ updateThemeButton();
 
 
 // ---------- Mobile menu ----------
+// Only the main page has a menu (thanks.html and 404.html don't),
+// so check the elements exist before using them.
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 
@@ -67,19 +69,21 @@ function setMenu(open) {
   menuButton.setAttribute('aria-expanded', open);
 }
 
-menuButton.addEventListener('click', function () {
-  setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-});
+if (menuButton && nav) {
+  menuButton.addEventListener('click', function () {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
 
-// Close the menu after choosing a link
-nav.addEventListener('click', function (event) {
-  if (event.target.tagName === 'A') setMenu(false);
-});
+  // Close the menu after choosing a link
+  nav.addEventListener('click', function (event) {
+    if (event.target.tagName === 'A') setMenu(false);
+  });
 
-// Close the menu with the Escape key and return focus to the button
-document.addEventListener('keydown', function (event) {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-    setMenu(false);
-    menuButton.focus();
-  }
-});
+  // Close the menu with the Escape key and return focus to the button
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+}

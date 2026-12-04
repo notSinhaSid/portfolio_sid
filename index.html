@@ -6,7 +6,27 @@
 
   <title>Siddhartha Sinha · Backend Developer (PHP / Laravel)</title>
   <meta name="description" content="Siddhartha Sinha, backend developer in Durgapur, India, working with PHP, Laravel and MySQL. Projects include an HR management system and a multi-tenant applicant tracking system.">
-  <!-- TODO (step 5): Open Graph tags, favicon -->
+  <meta name="author" content="Siddhartha Sinha">
+  <meta name="theme-color" content="#0e7490">
+
+  <!--
+    TODO: after the first Netlify deploy, replace "YOUR-SITE.netlify.app"
+    below with your real address (3 places). Social sites need full URLs.
+  -->
+  <link rel="canonical" href="https://YOUR-SITE.netlify.app/">
+
+  <!-- Open Graph: the preview card when the link is shared (LinkedIn, WhatsApp, Slack...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Siddhartha Sinha · Backend Developer (PHP / Laravel)">
+  <meta property="og:description" content="Backend developer working with PHP, Laravel and MySQL. Case study: an HR management system with role-based access, audit trail and attendance rules.">
+  <meta property="og:url" content="https://YOUR-SITE.netlify.app/">
+  <meta property="og:image" content="https://YOUR-SITE.netlify.app/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Siddhartha Sinha, Backend Developer, PHP and Laravel">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <!--
     Set the theme BEFORE the page draws, so it never flashes the wrong colours.
@@ -94,9 +114,322 @@
       </div>
     </section>
 
-    <!-- Next steps: About, Skills, Projects, Publication, Contact -->
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section container" aria-labelledby="about-title">
+      <p class="eyebrow">// about</p>
+      <h2 id="about-title">About me</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <!-- TODO: rewrite these paragraphs in your own voice. They only use facts from your brief and CV. -->
+          <p>
+            I'm a backend developer based in Durgapur, West Bengal, working mainly with
+            PHP, Laravel and MySQL. I completed my BTech at Bengal College of Engineering
+            and Technology in 2025, where I also built a background in Java and Python.
+          </p>
+          <p>
+            I'm currently in the Professional Web Development Program at Webskitter Academy,
+            Kolkata, and building an HR management system as an internship project.
+            My work focuses on what happens behind the screen: access control,
+            data integrity, APIs, and feature tests that check the business rules.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Durgapur, West Bengal, India</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>BTech, Bengal College of Engineering and Technology (2022–2025)</dd>
+          </div>
+          <div>
+            <dt>Training</dt>
+            <dd>Professional Web Development Program, Webskitter Academy (ongoing)</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English, Hindi, Bengali</dd>
+          </div>
+          <div>
+            <dt>Open to</dt>
+            <dd><span class="todo">TODO: remote / relocation preference</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section container" aria-labelledby="skills-title">
+      <p class="eyebrow">// skills</p>
+      <h2 id="skills-title">Skills</h2>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Comfortable with</h3>
+          <ul class="tags tags-strong">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>MySQL</li>
+            <li>PDO</li>
+            <li>REST APIs</li>
+            <li>Sanctum</li>
+            <li>Git</li>
+            <li>Bootstrap 5</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Also used</h3>
+          <ul class="tags">
+            <li>Tailwind CSS</li>
+            <li>jQuery / AJAX</li>
+            <li>Bruno</li>
+            <li>Postman</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Currently learning</h3>
+          <ul class="tags">
+            <li>MongoDB</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section container" aria-labelledby="projects-title">
+      <p class="eyebrow">// projects</p>
+      <h2 id="projects-title">Projects</h2>
+
+      <!-- ---------- HRMS case study ---------- -->
+      <article class="case-study" aria-labelledby="hrms-title">
+        <p class="project-label">Case study · Internship project · In progress</p>
+        <h3 id="hrms-title">HRMS: Human Resource Management System</h3>
+        <p class="project-summary">
+          An HR management system for managing employees, their roles and access,
+          and their daily attendance, with every important change recorded in an audit trail.
+        </p>
+
+        <ul class="tags" aria-label="Tech stack">
+          <li>Laravel</li>
+          <li>MySQL</li>
+          <li>Blade</li>
+          <li>Bootstrap</li>
+        </ul>
+
+        <!--
+          TODO: add links only if you're allowed to share them.
+          TODO: screenshots (dummy data only). Save them as WebP in assets/screenshots/,
+          then copy this block once per image:
+
+          <figure class="shot">
+            <img src="assets/screenshots/hrms-attendance.webp"
+                 alt="Describe what the screen shows, e.g. Attendance list with late and half-day badges"
+                 width="1280" height="800" loading="lazy">
+            <figcaption>Short caption</figcaption>
+          </figure>
+        -->
+
+        <div class="case-block">
+          <h4>What's built so far</h4>
+          <ul class="checklist">
+            <li>Role-based access control</li>
+            <li>Forced password change and login rate limiting</li>
+            <li>Departments, designations and employee management</li>
+            <li>Employee offboarding</li>
+            <li>Audit trail</li>
+            <li>Attendance check-in / check-out with late and half-day rules</li>
+          </ul>
+        </div>
+
+        <div class="case-block">
+          <h4>Key decisions</h4>
+          <ol class="decisions">
+            <li>
+              <strong>One attendance row per employee per date</strong>,
+              enforced by a unique index in the database.
+              <span class="todo">TODO: why, in your own words</span>
+            </li>
+            <li>
+              <strong>Times stored in UTC</strong>, converted to Asia/Kolkata to work out
+              the work date and for display.
+              <span class="todo">TODO: why, in your own words</span>
+            </li>
+            <li>
+              <strong>Corrections kept in a separate table</strong>; the attendance record
+              only changes once a correction is approved.
+              <span class="todo">TODO: why, in your own words</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="case-block">
+          <h4>Hardest problem</h4>
+          <p><span class="todo">TODO: the hardest problem and how you solved it, in your own words</span></p>
+        </div>
+
+        <div class="case-block case-split">
+          <div>
+            <h4>Testing</h4>
+            <p>
+              <strong class="stat">72</strong> feature tests,
+              <strong class="stat">330</strong> assertions
+              <span class="muted stat-date">As of 4 Dec 2026</span>
+            </p>
+          </div>
+          <div>
+            <h4>In progress</h4>
+            <p>Attendance corrections with an approval step.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- Other projects ---------- -->
+      <div class="project-grid">
+
+        <article class="card" aria-labelledby="recrivo-title">
+          <p class="project-label">Applicant tracking system</p>
+          <h3 id="recrivo-title">Recrivo</h3>
+          <!-- TODO: list the parts you can explain confidently in an interview -->
+          <p>
+            An applicant tracking system for recruiting agencies: multi-tenant,
+            with roles, pipeline stages, an audit log and a small REST API.
+            Deployed on Render with Aiven MySQL.
+          </p>
+          <ul class="tags" aria-label="Tech stack">
+            <li>Laravel 13</li>
+            <li>MySQL</li>
+            <li>Tailwind</li>
+            <li>Alpine.js</li>
+            <li>Sanctum</li>
+            <li>Docker</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://recruitment-crm-project.onrender.com" rel="noopener">Live demo<span class="visually-hidden"> of Recrivo</span></a>
+            <a href="https://github.com/notSinhaSid/Recruitment_CRM_project" rel="noopener">Code<span class="visually-hidden"> for Recrivo on GitHub</span></a>
+          </div>
+          <p class="card-note">Free hosting: the first load can take up to a minute.</p>
+        </article>
+
+        <article class="card" aria-labelledby="blog-title">
+          <p class="project-label">Learning project</p>
+          <h3 id="blog-title">Blog REST API</h3>
+          <p>
+            A versioned REST API with policies, many-to-many tags, rate limiting,
+            service and repository layers, and third-party content moderation
+            when a post is created.
+          </p>
+          <ul class="tags" aria-label="Tech stack">
+            <li>Laravel 13</li>
+            <li>Sanctum</li>
+            <li>MySQL</li>
+          </ul>
+          <div class="card-links">
+            <span class="todo">TODO: link</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ============ PUBLICATION ============ -->
+    <section id="publication" class="section container" aria-labelledby="publication-title">
+      <p class="eyebrow">// publication</p>
+      <h2 id="publication-title">Publication</h2>
+
+      <article class="card publication">
+        <p class="project-label">Springer · 2023</p>
+        <h3>Deep Learning-Based Identification of Vegetable Species: System for Specifically Abled Persons</h3>
+        <p>
+          An overview of the development and implementation of an intelligent system that
+          recognises vegetables using image processing and machine learning.
+        </p>
+        <!-- TODO: replace with the DOI / Springer link, and add the book or conference name -->
+        <div class="card-links">
+          <span class="todo">TODO: DOI / Springer link</span>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section container" aria-labelledby="contact-title">
+      <p class="eyebrow">// contact</p>
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="section-intro">
+        Hiring for a backend or Laravel role? Send me a message, or email me directly.
+      </p>
+
+      <div class="contact-grid">
+        <!--
+          Netlify Forms: Netlify finds this form when the site is deployed
+          (data-netlify="true") and emails you each message.
+          The hidden "bot-field" is a trap: people never see it,
+          spam bots fill it in, and Netlify throws those messages away.
+        -->
+        <form class="contact-form" name="contact" method="POST" action="/thanks.html"
+              data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="visually-hidden">
+            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+
+        <ul class="contact-links">
+          <li>
+            <span class="contact-label">Email</span>
+            <!-- TODO: your public email, e.g. <a href="mailto:you@example.com">you@example.com</a> -->
+            <span class="todo">TODO: email</span>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/notSinhaSid" rel="noopener">github.com/notSinhaSid</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <span class="todo">TODO: LinkedIn URL</span>
+          </li>
+          <li>
+            <span class="contact-label">Resume</span>
+            <a href="assets/resume.pdf">Download PDF</a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
   </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Siddhartha Sinha</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
 </body>
 </html>
