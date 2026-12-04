@@ -54,10 +54,16 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top">Siddhartha Sinha</a>
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">SS</span>
+        Siddhartha Sinha
+      </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden">Menu</span>
       </button>
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -70,17 +76,39 @@
         </ul>
       </nav>
 
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-        <!-- Moon icon: shown in light mode -->
-        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <!-- Sun icon: shown in dark mode -->
-        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <!-- Green dot = actively looking for work -->
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to backend roles
+        </span>
+
+        <!-- TODO: confirm GitHub profile URL -->
+        <a class="icon-button" href="https://github.com/notSinhaSid" rel="noopener" aria-label="GitHub profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/>
+          </svg>
+        </a>
+
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <!-- Moon icon: shown in light mode -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <!-- Sun icon: shown in dark mode -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <a class="header-cta" href="#contact">
+          Get in touch
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -88,51 +116,80 @@
 
     <!-- ============ HERO ============ -->
     <section id="top" class="hero container" aria-labelledby="hero-title">
+
+      <!-- Left: badge, headline, intro -->
       <div class="hero-text">
-        <p class="eyebrow">// backend developer</p>
+        <p class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Backend developer · PHP / Laravel
+        </p>
 
         <h1 id="hero-title">
-          Siddhartha Sinha
-          <span class="hero-role">Backend Developer · <span class="hero-stack">PHP / Laravel</span></span>
+          I build <em>secure</em>, <em>well-tested</em> backend systems.
         </h1>
 
         <p class="hero-lead">
-          I build backend systems with Laravel and MySQL: role-based access,
-          REST APIs, audit trails, and business rules backed by feature tests.
+          I'm <strong>Siddhartha Sinha</strong>, a backend developer in Durgapur, West Bengal.
+          I work with PHP, Laravel and MySQL: role-based access, REST APIs, audit trails,
+          and business rules backed by feature tests.
+          <!-- TODO: add remote / relocation preference, e.g. "Open to remote work and relocation." -->
         </p>
-
-        <p class="hero-meta">
-          Durgapur, West Bengal, India
-          <!-- TODO: add remote / relocation preference, e.g. "· Open to remote and relocation" -->
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View projects</a>
-          <!-- TODO: add a cleaned resume (no phone / street address) as assets/resume.pdf -->
-          <a class="btn" href="assets/resume.pdf">Resume (PDF)</a>
-          <!-- TODO: confirm GitHub profile URL -->
-          <a class="btn" href="https://github.com/notSinhaSid" rel="noopener">GitHub</a>
-        </div>
       </div>
 
-      <!-- Right side: photo with a terminal card showing the real HRMS test result -->
+      <!-- Right: photo on a dot grid, with floating fact chips -->
       <div class="hero-visual">
+        <div class="hero-dots" aria-hidden="true"></div>
+
         <img class="hero-photo" src="assets/img/profile.webp"
              alt="Portrait of Siddhartha Sinha"
              width="400" height="400" fetchpriority="high">
 
-        <figure class="terminal">
-          <div class="terminal-bar" aria-hidden="true">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="terminal-title">hrms</span>
-          </div>
-          <pre><code><span class="t-muted"># as of 4 Dec 2026</span>
-<span class="t-prompt">$</span> php artisan test
+        <ul class="chips" aria-label="Highlights">
+          <li class="chip chip-1">
+            <span class="chip-plus" aria-hidden="true">+</span>
+            <span>72 feature tests <small>HRMS · Dec 2026</small></span>
+          </li>
+          <li class="chip chip-2">
+            <span class="chip-plus" aria-hidden="true">+</span>
+            <span>Springer publication <small>2023</small></span>
+          </li>
+          <li class="chip chip-3">
+            <span class="chip-plus" aria-hidden="true">+</span>
+            <span>BTech graduate <small>2025</small></span>
+          </li>
+        </ul>
+      </div>
 
-<span class="t-muted">Tests:</span> <span class="t-pass">72 passed</span> (330 assertions)
-<span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
-          <figcaption class="visually-hidden">HRMS test suite: 72 feature tests passing with 330 assertions, as of 4 December 2026.</figcaption>
-        </figure>
+      <!-- Centered buttons under both columns -->
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          View projects
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <a class="btn" href="assets/resume.pdf" download="Siddhartha-Sinha-Resume.pdf">
+          Download resume
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Strip of the main tools (instead of company logos) -->
+      <div class="stack-strip">
+        <p class="stack-label">Built with</p>
+        <ul>
+          <li>PHP</li>
+          <li>Laravel</li>
+          <li>MySQL</li>
+          <li>Sanctum</li>
+          <li>Docker</li>
+          <li>Git</li>
+        </ul>
       </div>
     </section>
 
@@ -313,11 +370,18 @@
         <div class="case-block case-split">
           <div>
             <h4>Testing</h4>
-            <p>
-              <strong class="stat">72</strong> feature tests,
-              <strong class="stat">330</strong> assertions
-              <span class="muted stat-date">As of 4 Dec 2026</span>
-            </p>
+            <figure class="terminal">
+              <div class="terminal-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="terminal-title">hrms</span>
+              </div>
+              <pre><code><span class="t-muted"># as of 4 Dec 2026</span>
+<span class="t-prompt">$</span> php artisan test
+
+<span class="t-muted">Tests:</span> <span class="t-pass">72 passed</span> (330 assertions)
+<span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
+              <figcaption class="visually-hidden">HRMS test suite: 72 feature tests passing with 330 assertions, as of 4 December 2026.</figcaption>
+            </figure>
           </div>
           <div>
             <h4>In progress</h4>
