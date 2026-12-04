@@ -88,36 +88,62 @@
 
     <!-- ============ HERO ============ -->
     <section id="top" class="hero container" aria-labelledby="hero-title">
-      <p class="eyebrow">// backend developer</p>
+      <div class="hero-text">
+        <p class="eyebrow">// backend developer</p>
 
-      <h1 id="hero-title">
-        Siddhartha Sinha
-        <span class="hero-role">Backend Developer · <span class="hero-stack">PHP / Laravel</span></span>
-      </h1>
+        <h1 id="hero-title">
+          Siddhartha Sinha
+          <span class="hero-role">Backend Developer · <span class="hero-stack">PHP / Laravel</span></span>
+        </h1>
 
-      <p class="hero-lead">
-        I build backend systems with Laravel and MySQL: role-based access,
-        REST APIs, audit trails, and business rules backed by feature tests.
-      </p>
+        <p class="hero-lead">
+          I build backend systems with Laravel and MySQL: role-based access,
+          REST APIs, audit trails, and business rules backed by feature tests.
+        </p>
 
-      <p class="hero-meta">
-        Durgapur, West Bengal, India
-        <!-- TODO: add remote / relocation preference, e.g. "· Open to remote and relocation" -->
-      </p>
+        <p class="hero-meta">
+          Durgapur, West Bengal, India
+          <!-- TODO: add remote / relocation preference, e.g. "· Open to remote and relocation" -->
+        </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <!-- TODO: add a cleaned resume (no phone / street address) as assets/resume.pdf -->
-        <a class="btn" href="assets/resume.pdf">Resume (PDF)</a>
-        <!-- TODO: confirm GitHub profile URL -->
-        <a class="btn" href="https://github.com/notSinhaSid" rel="noopener">GitHub</a>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <!-- TODO: add a cleaned resume (no phone / street address) as assets/resume.pdf -->
+          <a class="btn" href="assets/resume.pdf">Resume (PDF)</a>
+          <!-- TODO: confirm GitHub profile URL -->
+          <a class="btn" href="https://github.com/notSinhaSid" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Right side: photo with a terminal card showing the real HRMS test result -->
+      <div class="hero-visual">
+        <img class="hero-photo" src="assets/img/profile.webp"
+             alt="Portrait of Siddhartha Sinha"
+             width="400" height="400" fetchpriority="high">
+
+        <figure class="terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="terminal-title">hrms</span>
+          </div>
+          <pre><code><span class="t-muted"># as of 4 Dec 2026</span>
+<span class="t-prompt">$</span> php artisan test
+
+<span class="t-muted">Tests:</span> <span class="t-pass">72 passed</span> (330 assertions)
+<span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
+          <figcaption class="visually-hidden">HRMS test suite: 72 feature tests passing with 330 assertions, as of 4 December 2026.</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about" class="section container" aria-labelledby="about-title">
-      <p class="eyebrow">// about</p>
-      <h2 id="about-title">About me</h2>
+      <div class="section-head">
+        <p class="eyebrow">// 01</p>
+        <h2 id="about-title">About me</h2>
+      </div>
+
+      <div class="section-body">
 
       <div class="about-grid">
         <div class="about-text">
@@ -158,13 +184,18 @@
           </div>
         </dl>
       </div>
+      </div>
     </section>
 
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section container" aria-labelledby="skills-title">
-      <p class="eyebrow">// skills</p>
-      <h2 id="skills-title">Skills</h2>
+      <div class="section-head">
+        <p class="eyebrow">// 02</p>
+        <h2 id="skills-title">Skills</h2>
+      </div>
+
+      <div class="section-body">
 
       <div class="skill-groups">
         <div class="skill-group">
@@ -199,13 +230,18 @@
           </ul>
         </div>
       </div>
+      </div>
     </section>
 
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section container" aria-labelledby="projects-title">
-      <p class="eyebrow">// projects</p>
-      <h2 id="projects-title">Projects</h2>
+      <div class="section-head">
+        <p class="eyebrow">// 03</p>
+        <h2 id="projects-title">Projects</h2>
+      </div>
+
+      <div class="section-body">
 
       <!-- ---------- HRMS case study ---------- -->
       <article class="case-study" aria-labelledby="hrms-title">
@@ -336,13 +372,18 @@
         </article>
 
       </div>
+      </div>
     </section>
 
 
     <!-- ============ PUBLICATION ============ -->
     <section id="publication" class="section container" aria-labelledby="publication-title">
-      <p class="eyebrow">// publication</p>
-      <h2 id="publication-title">Publication</h2>
+      <div class="section-head">
+        <p class="eyebrow">// 04</p>
+        <h2 id="publication-title">Publication</h2>
+      </div>
+
+      <div class="section-body">
 
       <article class="card publication">
         <p class="project-label">Springer · 2023</p>
@@ -356,13 +397,18 @@
           <span class="todo">TODO: DOI / Springer link</span>
         </div>
       </article>
+      </div>
     </section>
 
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container" aria-labelledby="contact-title">
-      <p class="eyebrow">// contact</p>
-      <h2 id="contact-title">Get in touch</h2>
+      <div class="section-head">
+        <p class="eyebrow">// 05</p>
+        <h2 id="contact-title">Get in touch</h2>
+      </div>
+
+      <div class="section-body">
       <p class="section-intro">
         Hiring for a backend or Laravel role? Send me a message, or email me directly.
       </p>
@@ -418,6 +464,7 @@
             <a href="assets/resume.pdf">Download PDF</a>
           </li>
         </ul>
+      </div>
       </div>
     </section>
 

@@ -87,3 +87,31 @@ if (menuButton && nav) {
     }
   });
 }
+
+
+// ---------- Highlight the current section in the nav ----------
+// IntersectionObserver tells us when a section reaches the middle
+// of the screen; we then mark the matching nav link.
+const navLinks = document.querySelectorAll('.site-nav a');
+const sections = document.querySelectorAll('main section[id]');
+
+if ('IntersectionObserver' in window && navLinks.length) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(function (link) {
+        const isCurrent = link.getAttribute('href') === '#' + entry.target.id;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'true');   // for screen readers
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });   // a thin band across the middle of the screen
+
+  sections.forEach(function (section) {
+    observer.observe(section);
+  });
+}
