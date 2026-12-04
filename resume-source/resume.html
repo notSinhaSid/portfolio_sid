@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Siddhartha Sinha · Resume</title>
+  <meta name="robots" content="noindex">
+  <!--
+    Source for assets/resume.pdf.
+    To update: edit this file, open it in Chrome or Edge,
+    press Ctrl+P → "Save as PDF" (Margins: Default, turn OFF "Headers and footers"),
+    and save over D:\portfolio\assets\resume.pdf.
+    Never add your phone number or street address here: the PDF is public.
+  -->
+  <style>
+    @page { size: A4; margin: 14mm 15mm; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      color: #1c1917;
+    }
+
+    a { color: #0e7490; text-decoration: none; }
+
+    /* Header */
+    header { border-bottom: 2px solid #0e7490; padding-bottom: 8px; margin-bottom: 10px; }
+    h1 { font-size: 21pt; margin: 0; letter-spacing: -0.3px; }
+    .role { font-size: 11.5pt; color: #57534e; margin: 1px 0 5px; }
+    .role b { color: #0e7490; }
+    .contact { margin: 0; font-size: 9.5pt; color: #44403c; }
+    .contact span + span::before { content: "·"; margin: 0 7px; color: #a8a29e; }
+
+    /* Sections */
+    h2 {
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #0e7490;
+      margin: 12px 0 5px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    p { margin: 0 0 4px; }
+    ul { margin: 2px 0 0; padding-left: 15px; }
+    li { margin-bottom: 2px; }
+
+    /* An entry: title on the left, date on the right */
+    .entry { margin-bottom: 7px; break-inside: avoid; }
+    /* Keeps a section heading on the same page as its first entry */
+    .keep { break-inside: avoid; }
+    .entry-head { display: flex; justify-content: space-between; gap: 12px; }
+    .entry-head h3 { font-size: 10pt; margin: 0; }
+    .entry-head .date { white-space: nowrap; color: #57534e; font-size: 9.5pt; }
+    .sub { color: #57534e; font-style: italic; font-size: 9.5pt; }
+
+    .skills { display: grid; grid-template-columns: 118px 1fr; gap: 2px 10px; margin: 0; }
+    .skills dt { font-weight: 600; }
+    .skills dd { margin: 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Siddhartha Sinha</h1>
+    <p class="role">Backend Developer · <b>PHP / Laravel</b></p>
+    <p class="contact">
+      <span>Durgapur, West Bengal, India</span>
+      <span><a href="mailto:sidprimeacc25@gmail.com">sidprimeacc25@gmail.com</a></span>
+      <span><a href="https://github.com/notSinhaSid">github.com/notSinhaSid</a></span>
+      <!-- TODO: add LinkedIn and portfolio URL once you have them -->
+    </p>
+  </header>
+
+  <p>
+    Entry-level backend web developer with self-taught proficiency in PHP and Laravel.
+    Familiar with MySQL and core backend concepts including API development. Currently
+    expanding knowledge in MongoDB and JavaScript. Comfortable working independently and
+    picking up new technologies through self-directed learning.
+  </p>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Backend</dt>       <dd>PHP, Laravel, MySQL, PDO, REST APIs, Sanctum</dd>
+    <dt>Frontend</dt>      <dd>HTML, CSS, JavaScript, Bootstrap 5, Tailwind CSS, jQuery / AJAX</dd>
+    <dt>Tools</dt>         <dd>Git, Docker, Postman, Bruno</dd>
+    <dt>Other languages</dt><dd>Java, Python, C / C++</dd>
+    <dt>Learning</dt>      <dd>MongoDB, JavaScript</dd>
+  </dl>
+
+  <h2>Projects</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>HRMS: Human Resource Management System</h3>
+      <span class="date">2026/10 – Present</span>
+    </div>
+    <p class="sub">Laravel · MySQL · Bootstrap · PHPUnit</p>
+    <ul>
+      <li>Building an HR management system with role-based access control (Super Admin, HR, Manager,
+        Employee), using module-level permissions, Gate checks, and server-side validation against role tampering.</li>
+      <li>Implemented secure authentication flows: login rate limiting, forgot/reset password, system-generated
+        temporary passwords by email, and forced password change on first login, with transactional user
+        creation (rolls back if the email fails).</li>
+      <li>Built departments, designations, employee management, offboarding, an audit trail, and attendance
+        check-in/out with late and half-day rules; attendance corrections with approval in progress.</li>
+      <li>Structured the codebase in service and repository layers with Form Requests and enum-based results;
+        maintained a Git feature-branch and PR workflow with 72 automated feature tests (330 assertions).</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Recrivo: Multi-Tenant Recruitment CRM (ATS)</h3>
+      <span class="date">2026/06 – 2026/10</span>
+    </div>
+    <p class="sub">Laravel 13 · MySQL · Tailwind · Alpine.js · Sanctum · Docker</p>
+    <ul>
+      <li>Built a multi-tenant Applicant Tracking System with strict per-tenant data isolation, role-based access
+        (Super Admin, Admin, Recruiter, Hiring Manager), and hand-rolled auth with email verification.</li>
+      <li>Implemented a forward-only candidate pipeline service with AJAX updates, a polymorphic audit log,
+        and a tenant-scoped REST API secured with Laravel Sanctum.</li>
+      <li>Containerised with a multi-stage Docker build and deployed live on Render with Aiven MySQL over SSL.</li>
+      <li>Live: <a href="https://recruitment-crm-project.onrender.com/">recruitment-crm-project.onrender.com</a>
+        · Code: <a href="https://github.com/notSinhaSid/Recruitment_CRM_project">github.com/notSinhaSid/Recruitment_CRM_project</a></li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Personal Blog Platform</h3>
+      <span class="date">2026/03 – 2026/06</span>
+    </div>
+    <p class="sub">Core PHP · MySQL</p>
+    <ul>
+      <li>Built a full-stack blog platform from scratch using core PHP and MySQL without framework dependencies.</li>
+      <li>Implemented secure user authentication including registration, login, and session management.</li>
+      <li>Developed complete CRUD for blog posts and role-based access control for admin and standard users.</li>
+      <li>Designed and managed the relational database schema for users, roles, and content.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Tour and Travel Management System</h3>
+      <span class="date">2024/03 – 2024/06</span>
+    </div>
+    <p class="sub">PHP · MySQL · HTML5 · CSS3 · JavaScript · Bootstrap · Apache (XAMPP)</p>
+    <ul>
+      <li>A system to manage tours, travel packages, customer bookings, and inquiries for travel agencies.</li>
+    </ul>
+  </div>
+
+  <div class="keep">
+    <h2>Training</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Professional Web Development Program, Webskitter Academy, Kolkata</h3>
+        <span class="date">2025/11 – Ongoing</span>
+      </div>
+      <ul>
+        <li>Professional training covering Core PHP, Laravel, MySQL, JavaScript, RESTful API development,
+          and Git version control, with emphasis on backend technologies.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Full Stack Web Development using PHP and MySQL, Ardent Computech Pvt. Ltd.</h3>
+      <span class="date">2024/02 – 2024/06</span>
+    </div>
+    <ul>
+      <li>Industrial training covering front-end and back-end development, database management,
+        and dynamic web applications.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Bachelor of Technology, Bengal College of Engineering and Technology</h3>
+      <span class="date">2022/09 – 2025/07</span>
+    </div>
+    <p class="sub">CGPA 8.59 · Durgapur</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Diploma in Computer Science, Dr. B.C. Roy Polytechnic College</h3>
+      <span class="date">2019/08 – 2022/08</span>
+    </div>
+    <p class="sub">OGPA 9.1 · Durgapur</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Higher Secondary (Class 12), Guru Teg Bahadur Public School</h3>
+      <span class="date">2017/05 – 2019/05</span>
+    </div>
+    <p class="sub">80.1% · Durgapur</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Secondary Education (Class 10), Evergreen Public School</h3>
+      <span class="date">2017/05</span>
+    </div>
+    <p class="sub">CGPA 9.6 (91.6%) · New Delhi</p>
+  </div>
+
+  <h2>Publication</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Deep Learning-Based Identification of Vegetable Species: System for Specifically Abled Persons</h3>
+      <span class="date">2023/05/01</span>
+    </div>
+    <p class="sub">Springer Publications</p>
+    <ul>
+      <li>Development and implementation of an intelligent system that recognises vegetables
+        through image processing and machine learning algorithms.</li>
+    </ul>
+  </div>
+
+  <h2>Languages</h2>
+  <p>English, Hindi, Bengali</p>
+
+</body>
+</html>
