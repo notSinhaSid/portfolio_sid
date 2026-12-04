@@ -330,6 +330,12 @@ a {
   color: var(--muted);
 }
 
+/* "PHP / Laravel": the key words, in the strongest accent */
+.hero-stack {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .hero-lead {
   max-width: 36em;
   font-size: 1.125rem;
