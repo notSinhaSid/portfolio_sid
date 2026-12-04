@@ -11,11 +11,48 @@ function updateThemeButton() {
   themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark');
 }
 
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  localStorage.setItem('theme', theme);   // remember the choice
+  updateThemeButton();
+}
+
 themeButton.addEventListener('click', function () {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  localStorage.setItem('theme', next);   // remember the choice
-  updateThemeButton();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Older browsers (no View Transitions) or users who turned off
+  // animations: just switch instantly.
+  if (!document.startViewTransition || reduceMotion) {
+    applyTheme(next);
+    return;
+  }
+
+  // Find the centre of the button, and how big the circle must grow
+  // to cover the whole screen from there.
+  const box = themeButton.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // The browser takes a picture of the old page, applies the new theme,
+  // then we reveal the new page through a growing circle.
+  const transition = document.startViewTransition(function () {
+    applyTheme(next);
+  });
+
+  transition.ready.then(function () {
+    root.animate(
+      { clipPath: [
+        'circle(0px at ' + x + 'px ' + y + 'px)',
+        'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
+      ] },
+      { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+    );
+  });
 });
 
 updateThemeButton();

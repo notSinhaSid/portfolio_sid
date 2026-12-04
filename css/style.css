@@ -17,9 +17,11 @@
   --text:        #1c1917;   /* main text */
   --muted:       #57534e;   /* secondary text */
   --border:      #e7e5e4;
-  --accent:      #0e7490;   /* blue-turquoise: links, buttons */
-  --accent-soft: #ecfeff;   /* tinted backgrounds, e.g. tags */
-  --on-accent:   #ffffff;   /* text on top of the accent */
+  --accent:        #0e7490;   /* deep turquoise: links and small text (readable) */
+  --accent-bright: #22d3ee;   /* light turquoise: button fills, decoration only, never text */
+  --accent-soft:   #ecfeff;   /* very light tint: hover and tag backgrounds */
+  --on-accent:     #083344;   /* text on top of --accent-bright */
+  --glow:          rgba(34, 211, 238, 0.22);  /* soft light behind the hero */
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -37,9 +39,11 @@
   --text:        #e6eaed;
   --muted:       #9aa6ae;
   --border:      #232d34;
-  --accent:      #22d3ee;
-  --accent-soft: #0e2a31;
-  --on-accent:   #0b0f12;
+  --accent:        #22d3ee;
+  --accent-bright: #67e8f9;
+  --accent-soft:   #0e2a31;
+  --on-accent:     #083344;
+  --glow:          rgba(34, 211, 238, 0.12);
 
   color-scheme: dark;
 }
@@ -67,6 +71,16 @@ body {
   font-size: 1.0625rem;     /* 17px: comfortable reading size */
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+
+  /* Soft turquoise light in the top-right corner */
+  background-image: radial-gradient(700px circle at 85% -10%, var(--glow), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Highlighted text uses the light accent */
+::selection {
+  background: var(--accent-bright);
+  color: var(--on-accent);
 }
 
 h1, h2, h3 {
@@ -123,10 +137,14 @@ a {
 
 /* Small monospace label above headings, e.g. "// projects" */
 .eyebrow {
+  display: inline-block;
+  padding: 2px 10px;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--accent);
-  margin-bottom: 0.75em;
+  background: var(--accent-soft);
+  border-radius: 999px;     /* pill shape */
+  margin-bottom: 1em;
 }
 
 
@@ -138,6 +156,17 @@ a {
   z-index: 10;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
+}
+
+/* Thin light-turquoise line along the top edge of the page */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
 }
 
 .header-inner {
@@ -196,6 +225,9 @@ a {
 .theme-toggle {
   width: 40px;
   padding: 0;
+  display: inline-grid;     /* grid lets the two icons sit on top of each other */
+  place-items: center;
+  overflow: hidden;
 }
 
 .menu-toggle:hover,
@@ -203,10 +235,38 @@ a {
   border-color: var(--accent);
 }
 
-/* Show the moon in light mode, the sun in dark mode */
-.icon-sun { display: none; }
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="dark"] .icon-sun  { display: block; }
+/* Icon animation: both icons share one grid cell.
+   The visible one is upright; the hidden one is spun away,
+   shrunk and transparent. Switching theme swaps them. */
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+[data-theme="dark"] .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+[data-theme="dark"] .icon-sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+  color: var(--accent);
+}
+
+/* Page animation: the new theme spreads out in a circle from the
+   toggle button (JS drives it). These lines switch off the
+   browser's default cross-fade so only the circle shows. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 /* The Menu button is only needed on small screens with JS on */
 .menu-toggle {
@@ -317,11 +377,13 @@ a {
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
   color: var(--on-accent);
+  box-shadow: 0 4px 18px var(--glow);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+  border-color: var(--accent-bright);
+  filter: brightness(1.06);
 }
