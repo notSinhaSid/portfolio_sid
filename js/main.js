@@ -1,6 +1,8 @@
 // Siddhartha Sinha · Portfolio
-// Two small features: the dark/light toggle and the mobile menu.
-// The starting theme is already set by the script in <head>.
+// Small features with no libraries: the dark/light toggle, the mobile
+// menu, the current-section highlight, the header shadow and the
+// scroll reveal. The starting theme is already set by the script in <head>.
+// (The hero intro and terminal live in animations.js.)
 
 // ---------- Theme toggle ----------
 const root = document.documentElement;
@@ -114,4 +116,69 @@ if ('IntersectionObserver' in window && navLinks.length) {
   sections.forEach(function (section) {
     observer.observe(section);
   });
+}
+
+
+// ---------- Header shadow ----------
+// Once you scroll a little, the header gets a border and shadow.
+const header = document.querySelector('.site-header');
+
+function updateHeader() {
+  header.classList.toggle('is-scrolled', window.scrollY > 40);
+}
+
+if (header) {
+  // "passive" tells the browser we never block scrolling, so it stays smooth
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+}
+
+
+// ---------- Scroll reveal ----------
+// Items fade in as they reach the screen. The look is in the CSS
+// (section 16); this code only adds and removes classes.
+// Skipped for people who turned animations off.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setupReveal(selector, style, gap) {
+  const items = document.querySelectorAll(selector);
+
+  const revealObserver = new IntersectionObserver(function (entries) {
+    // Items that arrive together are delayed by "gap" ms each,
+    // so they appear one after another
+    entries
+      .filter(function (entry) { return entry.isIntersecting; })
+      .forEach(function (entry, i) {
+        entry.target.style.setProperty('--delay', (i * gap) + 'ms');
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);   // only once
+      });
+  }, { rootMargin: '0px 0px -12% 0px' });   // when the top is 88% down the screen
+
+  items.forEach(function (item) {
+    item.classList.add('reveal');
+    if (style) item.classList.add(style);
+
+    // When the fade ends, take the classes off so the item's own
+    // transitions (like a card's hover) work normally again
+    item.addEventListener('transitionend', function done(event) {
+      if (event.target !== item || event.propertyName !== 'opacity') return;
+      item.classList.remove('reveal', 'is-visible');
+      if (style) item.classList.remove(style);
+      item.style.removeProperty('--delay');
+      item.removeEventListener('transitionend', done);
+    });
+
+    revealObserver.observe(item);
+  });
+}
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  setupReveal('.section-head > *', 'reveal-left', 100);
+  setupReveal('.skill-group .tags li', 'reveal-pop', 35);
+  setupReveal([
+    '.about-text p', '.facts',
+    '.case-study', '.case-block', '.project-grid .card',
+    '.publication', '.contact-form', '.contact-links li'
+  ].join(', '), '', 100);
 }

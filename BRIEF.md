@@ -19,7 +19,8 @@ no build step. I want to be able to read and edit the code myself.
 - Bio notes: BTech graduate, backend focus with PHP, Laravel and MySQL.
   Java and Python background from BTech. Springer publication.
   Studying at Webskitter Academy.
-- Links: GitHub (TODO: confirm github.com/notSinhaSid), TODO: LinkedIn, TODO: email
+- Links: GitHub (TODO: confirm github.com/notSinhaSid), LinkedIn (https://www.linkedin.com/in/siddhartha-sinha-98a4a322b/),
+  TODO: email
 - Resume: assets/resume.pdf
 
 ## Skills

@@ -58,14 +58,15 @@
 
   <!--
     Animation libraries (saved in js/vendor, no outside requests):
-    GSAP + ScrollTrigger + SplitText: scroll-based and headline animations
-    anime.js: small effects (typing terminal, counter, floating chips, buttons)
+    GSAP + ScrollTrigger + SplitText: hero intro, photo parallax, progress bar
+    anime.js: terminal typing + test counter. Not loaded here:
+      animations.js fetches it only when the terminal gets near the screen.
+    (everything simpler is plain CSS + main.js)
     "defer" runs them in this order after the page is parsed.
   -->
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/SplitText.min.js" defer></script>
-  <script src="js/vendor/anime.min.js" defer></script>
   <script src="js/animations.js" defer></script>
 </head>
 <body>
@@ -139,6 +140,32 @@
 
     <!-- ============ HERO ============ -->
     <section id="top" class="hero container" aria-labelledby="hero-title">
+
+      <!-- Decorative background: faint grid, outlined cubes, "+" marks.
+           One cube is drawn once as a <symbol> and reused with <use>. -->
+      <div class="hero-bg" aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute">
+          <symbol id="cube" viewBox="0 0 100 100">
+            <!-- three faces of an isometric cube: top, left, right -->
+            <polygon points="50,2 92,26 50,50 8,26" fill-opacity="0.10" />
+            <polygon points="8,26 50,50 50,98 8,74" fill-opacity="0.05" />
+            <polygon points="50,50 92,26 92,74 50,98" fill-opacity="0" />
+          </symbol>
+          <symbol id="plus" viewBox="0 0 20 20">
+            <path d="M10 2v16M2 10h16" />
+          </symbol>
+        </svg>
+
+        <svg class="shape cube cube-1"><use href="#cube" /></svg>
+        <svg class="shape cube cube-2"><use href="#cube" /></svg>
+        <svg class="shape cube cube-3"><use href="#cube" /></svg>
+        <svg class="shape cube cube-4"><use href="#cube" /></svg>
+        <svg class="shape cube cube-5"><use href="#cube" /></svg>
+
+        <svg class="shape plus plus-1"><use href="#plus" /></svg>
+        <svg class="shape plus plus-2"><use href="#plus" /></svg>
+        <svg class="shape plus plus-3"><use href="#plus" /></svg>
+      </div>
 
       <!-- Left: badge, headline, intro -->
       <div class="hero-text">
@@ -549,7 +576,7 @@
           </li>
           <li>
             <span class="contact-label">LinkedIn</span>
-            <span class="todo">TODO: LinkedIn URL</span>
+            <a href="https://www.linkedin.com/in/siddhartha-sinha-98a4a322b/" rel="noopener">linkedin.com/in/siddhartha-sinha-98a4a322b</a>
           </li>
           <li>
             <span class="contact-label">Resume</span>

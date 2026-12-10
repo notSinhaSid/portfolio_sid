@@ -39,8 +39,10 @@
   --sage:   #4f6a52;
   --plum:   #7a5476;
 
-  --glow:   rgba(47, 107, 148, 0.16);   /* soft light around the hero */
+  --glow:   rgba(47, 107, 148, 0.16);   /* soft light around buttons and the photo */
+  --page-glow: rgba(47, 107, 148, 0.16);   /* soft light in the page background */
   --dots:   rgba(47, 107, 148, 0.28);   /* dot grid behind the photo */
+  --grid:   rgba(47, 107, 148, 0.07);   /* faint line grid behind the hero */
   --header-bg: rgba(243, 247, 250, 0.82);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -81,7 +83,11 @@
   --plum:   #c4a0c0;
 
   --glow:   rgba(142, 197, 234, 0.14);
+  /* Deeper blue than --glow: light blue over the dark page looked
+     like a grey-white patch in the top corner */
+  --page-glow: rgba(47, 107, 148, 0.14);
   --dots:   rgba(142, 197, 234, 0.25);
+  --grid:   rgba(142, 197, 234, 0.06);
   --header-bg: rgba(15, 24, 34, 0.80);
 
   color-scheme: dark;
@@ -114,10 +120,15 @@ body {
   /* Page gradient: soft blue light top-right and bottom-left,
      fading from --bg to --bg-deep down the page */
   background-image:
-    radial-gradient(900px circle at 90% -5%, var(--glow), transparent 65%),
-    radial-gradient(700px circle at -10% 60%, var(--glow), transparent 60%),
+    radial-gradient(900px circle at 90% -5%, var(--page-glow), transparent 65%),
+    radial-gradient(700px circle at -10% 60%, var(--page-glow), transparent 60%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
   background-attachment: fixed;
+
+  /* The hero background is wider than the page content (full screen
+     width); "clip" stops that from causing sideways scrolling.
+     Unlike "hidden", it doesn't break the sticky header. */
+  overflow-x: clip;
 }
 
 /* Highlighted text uses the light accent */
@@ -205,7 +216,7 @@ a {
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* After scrolling a little (class added by animations.js) */
+/* After scrolling a little (class added by main.js) */
 .site-header.is-scrolled {
   border-bottom-color: var(--border);
   box-shadow: 0 6px 24px rgba(15, 42, 61, 0.08);
@@ -325,6 +336,12 @@ a {
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
+  /* springy grow on hover (see .btn below for why "scale") */
+  transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-cta:hover {
+  scale: 1.05;
 }
 
 .header-cta:hover svg {
@@ -482,6 +499,102 @@ a {
   }
 }
 
+/* ----- Hero background: grid, cubes, "+" marks -----
+   "isolation" makes a new layer for the hero, so the background
+   (z-index -1) sits behind the hero content but above the page. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-bg {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  /* full screen width, even though the hero is inside .container */
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Faint line grid, fading out towards the edges and the bottom */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 30%, transparent 80%);
+}
+
+.shape {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  fill: currentColor;         /* the cube faces use the shape's colour */
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  overflow: visible;
+}
+
+/* Keep lines the same thin width whatever the cube's size */
+.shape polygon,
+.shape path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Size, place and colour of each one (autumn colours match the chips) */
+.cube-1 { --size: 76px; top: 2%;     left: 2%;   color: var(--accent); }
+.cube-2 { --size: 40px; top: 8%;     left: 49%;  color: var(--ochre); }
+.cube-3 { --size: 72px; bottom: 14%; right: 3%;  color: var(--accent); }
+.cube-4 { --size: 34px; bottom: 8%;  left: 34%;  color: var(--clay); }
+.cube-5 { --size: 54px; top: 6%;     right: 10%; color: var(--plum); }
+
+.plus   { --size: 14px; color: var(--accent); opacity: 0.5; }
+.plus-1 { top: 28%;    left: 42%; }
+.plus-2 { bottom: 26%; left: 8%; }
+.plus-3 { top: 18%;    right: 30%; }
+
+/* Slow drift: each cube moves at its own pace so they never sync up.
+   "translate" and "rotate" are separate from "transform", which GSAP uses. */
+.cube {
+  animation: cube-drift var(--speed, 12s) ease-in-out infinite alternate;
+}
+
+.cube-2 { --speed: 9s; }
+.cube-3 { --speed: 14s; animation-delay: -4s; }
+.cube-4 { --speed: 10s; animation-delay: -2s; }
+.cube-5 { --speed: 16s; animation-delay: -7s; }
+
+@keyframes cube-drift {
+  from { translate: 0 0;     rotate: 0deg; }
+  to   { translate: 0 -16px; rotate: 8deg; }
+}
+
+/* Phones: fewer, smaller shapes so the text stays clean */
+@media (max-width: 899px) {
+  .cube-2,
+  .cube-4,
+  .plus-1,
+  .plus-3 { display: none; }
+
+  .cube-1 { --size: 56px; top: 2%;  left: auto; right: 4%; }
+  .cube-5 { --size: 36px; top: 46%; right: 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube { animation: none; }
+}
+
 /* Small pill above the headline */
 .badge {
   display: inline-flex;
@@ -530,6 +643,7 @@ a {
 /* Until the intro animation starts, hide the hero so it doesn't
    flash. The "motion" class is set in <head> and removed by
    animations.js (or after 2.5s if the scripts fail). */
+.motion .hero-bg,
 .motion .hero-text,
 .motion .hero-visual,
 .motion .hero-actions,
@@ -624,10 +738,26 @@ a {
   border-left: 3px solid var(--chip-color);
 }
 
-/* Where each chip sits (they float gently: see animations.js) */
+/* Where each chip sits */
 .chip-1 { top: 6%;     left: 0;     --chip-color: var(--clay); }
 .chip-2 { top: 44%;    right: 0;    --chip-color: var(--ochre); }
 .chip-3 { bottom: 8%;  left: 4%;    --chip-color: var(--sage); }
+
+/* Chips bob up and down. "translate" (not "transform") is used so it
+   doesn't clash with the GSAP intro, which animates "transform".
+   The delays start the bobbing after the intro, each at its own pace. */
+.chip {
+  animation: chip-float 2.8s ease-in-out infinite alternate;
+}
+
+.chip-1 { animation-delay: 1.6s; }
+.chip-2 { animation-delay: 2.3s; }
+.chip-3 { animation-delay: 3s; }
+
+@keyframes chip-float {
+  from { translate: 0 0; }
+  to   { translate: 0 -8px; }
+}
 
 /* Buttons + strip span both columns */
 .hero-actions {
@@ -768,11 +898,16 @@ a {
   font-weight: 600;
   font-size: 0.9375rem;
   text-decoration: none;
-  transition: border-color 0.15s, background-color 0.15s;
+  /* The curve overshoots a little, which gives the "springy" grow.
+     "scale" is its own property, so it doesn't clash with GSAP
+     moving the hero buttons with "transform" during the intro. */
+  transition: border-color 0.15s, background-color 0.15s,
+              scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .btn:hover {
   border-color: var(--accent);
+  scale: 1.05;
 }
 
 /* Main button: dark-blue gradient in light mode, light-blue in dark mode */
@@ -1302,4 +1437,35 @@ h4 {
   background: #fff7ed;
   border: 1px dashed #ea580c;
   border-radius: 4px;
+}
+
+
+/* ---------- 16. Scroll reveal ----------
+   main.js adds these classes, so without JavaScript nothing is hidden.
+   Each item waits var(--delay) before starting, so a group of items
+   arriving together appears one after another. When an item is done,
+   main.js removes the classes so its own transitions (like hover) work. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+/* Section titles slide in from the left */
+.reveal-left {
+  transform: translateX(-30px);
+}
+
+/* Skill tags pop up, overshooting a little */
+.reveal-pop {
+  transform: translateY(14px) scale(0.9);
+  transition-duration: 0.55s;
+  transition-timing-function: ease, cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
