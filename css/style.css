@@ -1703,7 +1703,7 @@ h4 {
   overflow: hidden;         /* keeps the glows inside the round corners */
   background:
     radial-gradient(480px circle at 0% 100%, color-mix(in srgb, var(--accent-bright) 22%, transparent), transparent 70%),
-    radial-gradient(520px circle at 100% 0%, color-mix(in srgb, var(--clay) 22%, transparent), transparent 70%),
+    radial-gradient(520px circle at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
     var(--surface);
 }
 
