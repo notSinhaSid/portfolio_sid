@@ -40,11 +40,33 @@
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.classList.add('js');
+
+      // "motion" class: animations will run, so the CSS hides the hero
+      // until they start. Skipped for people who turned animations off.
+      // Safety net: if the animation scripts fail, show everything after 2.5s.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () {
+          document.documentElement.classList.remove('motion');
+        }, 2500);
+      }
     })();
   </script>
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+
+  <!--
+    Animation libraries (saved in js/vendor, no outside requests):
+    GSAP + ScrollTrigger + SplitText: scroll-based and headline animations
+    anime.js: small effects (typing terminal, counter, floating chips, buttons)
+    "defer" runs them in this order after the page is parsed.
+  -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/anime.min.js" defer></script>
+  <script src="js/animations.js" defer></script>
 </head>
 <body>
 
@@ -53,6 +75,7 @@
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="logo" href="#top">
         <span class="logo-mark" aria-hidden="true">SS</span>
@@ -140,9 +163,11 @@
       <div class="hero-visual">
         <div class="hero-dots" aria-hidden="true"></div>
 
-        <img class="hero-photo" src="assets/img/profile.webp"
-             alt="Portrait of Siddhartha Sinha"
-             width="400" height="400" fetchpriority="high">
+        <div class="hero-photo-frame">
+          <img class="hero-photo" src="assets/img/profile.webp"
+               alt="Portrait of Siddhartha Sinha"
+               width="640" height="800" fetchpriority="high">
+        </div>
 
         <ul class="chips" aria-label="Highlights">
           <li class="chip chip-1">
@@ -379,9 +404,9 @@
                 <span class="terminal-title">hrms</span>
               </div>
               <pre><code><span class="t-muted"># as of 4 Dec 2026</span>
-<span class="t-prompt">$</span> php artisan test
+<span class="t-prompt">$</span> <span class="t-cmd">php artisan test</span>
 
-<span class="t-muted">Tests:</span> <span class="t-pass">72 passed</span> (330 assertions)
+<span class="t-result"><span class="t-muted">Tests:</span> <span class="t-pass"><span class="t-count">72</span> passed</span> (<span class="t-count">330</span> assertions)</span>
 <span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
               <figcaption class="visually-hidden">HRMS test suite: 72 feature tests passing with 330 assertions, as of 4 December 2026.</figcaption>
             </figure>

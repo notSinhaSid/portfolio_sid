@@ -7,48 +7,82 @@
 
 
 /* ---------- 1. Colours ----------
-   All colours live here. Light is the default;
-   [data-theme="dark"] swaps the values. Change the
-   accent in one place and the whole site follows.     */
+   Cool light-blue base with muted, cooled autumn accents.
+   Light mode mixes in deep blue gradients; dark mode mixes
+   in light blue gradients. Light is the default;
+   [data-theme="dark"] swaps the values.                   */
 
 :root {
-  --bg:          #fafaf9;   /* page background */
-  --surface:     #ffffff;   /* cards, header */
-  --text:        #1c1917;   /* main text */
-  --muted:       #57534e;   /* secondary text */
-  --border:      #e7e5e4;
-  --accent:        #0e7490;   /* deep turquoise: links and small text (readable) */
-  --accent-bright: #22d3ee;   /* light turquoise: button fills, decoration only, never text */
-  --accent-soft:   #ecfeff;   /* very light tint: hover and tag backgrounds */
-  --on-accent:     #083344;   /* text on top of --accent-bright */
-  --glow:          rgba(34, 211, 238, 0.22);  /* soft light behind the hero */
+  --bg:          #f3f7fa;   /* icy blue-white page background */
+  --bg-deep:     #dfe9f1;   /* bottom of the page gradient */
+  --surface:     #ffffff;   /* cards */
+  --text:        #1b2733;   /* deep slate text */
+  --muted:       #4f6272;   /* secondary text */
+  --border:      #d6e2ea;
+
+  --accent:        #2f6b94;   /* steel blue: links and small text (readable) */
+  --accent-bright: #9fd0f0;   /* light blue: fills and decoration, never text */
+  --accent-soft:   #e3eef6;   /* ice tint: hover and tag backgrounds */
+  --on-accent:     #0f2a3d;   /* text on top of --accent-bright */
+  --deep:          #1c3a55;   /* dark blue, mixed into gradients */
+
+  /* Strong gradient: buttons, headline words. Dark blue in light mode. */
+  --grad-strong:   linear-gradient(135deg, #2f6b94 0%, #1c3a55 100%);
+  --on-strong:     #ffffff;
+  --grad-text:     linear-gradient(90deg, #2f6b94, #1c3a55);
+  /* Behind the photo */
+  --grad-photo:    linear-gradient(180deg, #e3eef6 0%, #9fd0f0 55%, #2f6b94 100%);
+
+  /* Autumn accents, muted and cooled (all readable as text) */
+  --clay:   #9c5643;
+  --ochre:  #86682a;
+  --sage:   #4f6a52;
+  --plum:   #7a5476;
+
+  --glow:   rgba(47, 107, 148, 0.16);   /* soft light around the hero */
+  --dots:   rgba(47, 107, 148, 0.28);   /* dot grid behind the photo */
+  --header-bg: rgba(243, 247, 250, 0.82);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   /* Serif for the italic words in the headline (already on the visitor's device) */
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 
-  --dots: rgba(14, 116, 144, 0.30);   /* dot grid behind the photo */
-
   --radius: 8px;
   --max-width: 1440px;
-  --header-height: 60px;
+  --header-height: 64px;
 
   color-scheme: light;      /* makes form controls and scrollbars match */
 }
 
 [data-theme="dark"] {
-  --bg:          #0b0f12;
-  --surface:     #12181d;
-  --text:        #e6eaed;
-  --muted:       #9aa6ae;
-  --border:      #232d34;
-  --accent:        #22d3ee;
-  --accent-bright: #67e8f9;
-  --accent-soft:   #0e2a31;
-  --on-accent:     #083344;
-  --glow:          rgba(34, 211, 238, 0.12);
-  --dots:          rgba(103, 232, 249, 0.28);
+  --bg:          #0f1822;   /* deep blue-slate */
+  --bg-deep:     #0b121a;
+  --surface:     #16212d;
+  --text:        #e3ebf1;
+  --muted:       #98a9b7;
+  --border:      #253443;
+
+  --accent:        #8ec5ea;
+  --accent-bright: #9fd0f0;
+  --accent-soft:   #1a2a3a;
+  --on-accent:     #0f2a3d;
+  --deep:          #cfe8f7;
+
+  /* Light blue mixed in for dark mode */
+  --grad-strong:   linear-gradient(135deg, #cfe8f7 0%, #8ec5ea 100%);
+  --on-strong:     #0f2a3d;
+  --grad-text:     linear-gradient(90deg, #8ec5ea, #d6ecfa);
+  --grad-photo:    linear-gradient(180deg, #1a2a3a 0%, #2f6b94 60%, #8ec5ea 100%);
+
+  --clay:   #e0a08c;
+  --ochre:  #dcbd78;
+  --sage:   #a9c2a6;
+  --plum:   #c4a0c0;
+
+  --glow:   rgba(142, 197, 234, 0.14);
+  --dots:   rgba(142, 197, 234, 0.25);
+  --header-bg: rgba(15, 24, 34, 0.80);
 
   color-scheme: dark;
 }
@@ -77,9 +111,13 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 
-  /* Soft turquoise light in the top-right corner */
-  background-image: radial-gradient(700px circle at 85% -10%, var(--glow), transparent 70%);
-  background-repeat: no-repeat;
+  /* Page gradient: soft blue light top-right and bottom-left,
+     fading from --bg to --bg-deep down the page */
+  background-image:
+    radial-gradient(900px circle at 90% -5%, var(--glow), transparent 65%),
+    radial-gradient(700px circle at -10% 60%, var(--glow), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
 }
 
 /* Highlighted text uses the light accent */
@@ -160,19 +198,28 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);   /* frosted glass over the page */
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* Thin light-turquoise line along the top edge of the page */
-.site-header::before {
-  content: "";
+/* After scrolling a little (class added by animations.js) */
+.site-header.is-scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: 0 6px 24px rgba(15, 42, 61, 0.08);
+}
+
+/* Reading progress bar along the top edge (grown by animations.js) */
+.scroll-progress {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent), var(--plum));
+  transform-origin: left center;
 }
 
 .header-inner {
@@ -260,8 +307,8 @@ a {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  background: #3fae7a;      /* calm green: open to work */
+  box-shadow: 0 0 0 3px rgba(63, 174, 122, 0.22);
 }
 
 /* "Get in touch →": a solid pill, the opposite colour of the page */
@@ -273,8 +320,8 @@ a {
   padding: 0 16px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--bg);
-  background: var(--text);
+  color: var(--on-strong);
+  background: var(--grad-strong);
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
@@ -471,8 +518,23 @@ a {
   font-weight: 400;
   font-style: italic;
   letter-spacing: -0.01em;
-  color: var(--accent);
   white-space: nowrap;      /* keeps "well-tested" on one line */
+  color: var(--accent);     /* fallback if gradient text is not supported */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;    /* stops the italic tail being clipped */
+}
+
+/* Until the intro animation starts, hide the hero so it doesn't
+   flash. The "motion" class is set in <head> and removed by
+   animations.js (or after 2.5s if the scripts fail). */
+.motion .hero-text,
+.motion .hero-visual,
+.motion .hero-actions,
+.motion .stack-strip {
+  opacity: 0;
 }
 
 .hero-lead {
@@ -503,15 +565,26 @@ a {
   mask-image: radial-gradient(circle, #000 45%, transparent 72%);
 }
 
-.hero-photo {
+/* Arch-shaped frame with a blue gradient; the photo has a
+   transparent background so the gradient shows around it */
+.hero-photo-frame {
   position: absolute;
-  top: 19%;
-  left: 19%;
-  width: 62%;
-  height: auto;
-  border-radius: 38%;       /* soft "squircle" shape */
-  background: #ffffff;      /* the photo has a white background */
-  box-shadow: 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--border), 0 24px 60px var(--glow);
+  top: 12%;
+  left: 22%;
+  width: 56%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 28px 28px;
+  background: var(--grad-photo);
+  box-shadow: 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--border), 0 30px 70px var(--glow);
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .chips {
@@ -532,8 +605,7 @@ a {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  animation: float 6s ease-in-out infinite;
+  box-shadow: 0 10px 30px rgba(15, 42, 61, 0.14);
 }
 
 .chip small {
@@ -542,20 +614,20 @@ a {
   color: var(--muted);
 }
 
+/* Each chip gets an autumn colour for its "+" and left edge */
 .chip-plus {
-  color: var(--accent);
+  color: var(--chip-color);
   font-weight: 700;
 }
 
-/* Where each chip sits, and a different start time so they bob separately */
-.chip-1 { top: 8%;     left: 0; }
-.chip-2 { top: 46%;    right: 0;   animation-delay: -2s; }
-.chip-3 { bottom: 6%;  left: 6%;   animation-delay: -4s; }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+.chip {
+  border-left: 3px solid var(--chip-color);
 }
+
+/* Where each chip sits (they float gently: see animations.js) */
+.chip-1 { top: 6%;     left: 0;     --chip-color: var(--clay); }
+.chip-2 { top: 44%;    right: 0;    --chip-color: var(--ochre); }
+.chip-3 { bottom: 8%;  left: 4%;    --chip-color: var(--sage); }
 
 /* Buttons + strip span both columns */
 .hero-actions {
@@ -703,16 +775,17 @@ a {
   border-color: var(--accent);
 }
 
+/* Main button: dark-blue gradient in light mode, light-blue in dark mode */
 .btn-primary {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
-  color: var(--on-accent);
-  box-shadow: 0 4px 18px var(--glow);
+  background: var(--grad-strong);
+  border-color: transparent;
+  color: var(--on-strong);
+  box-shadow: 0 8px 24px var(--glow);
 }
 
 .btn-primary:hover {
-  border-color: var(--accent-bright);
-  filter: brightness(1.06);
+  border-color: transparent;
+  filter: brightness(1.08);
 }
 
 
@@ -840,9 +913,25 @@ h4 {
 }
 
 .skill-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1rem;
   margin-bottom: 10px;
 }
+
+/* Coloured dot before each skill group title */
+.skill-group h3::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+}
+
+.skill-group:nth-child(1) { --group-color: var(--accent); }
+.skill-group:nth-child(2) { --group-color: var(--ochre); }
+.skill-group:nth-child(3) { --group-color: var(--sage); }
 
 /* Tags: small rounded labels, used for skills and tech stacks */
 .tags {
@@ -878,21 +967,38 @@ h4 {
 .project-label {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--accent);
+  color: var(--label-color, var(--accent));
   margin-bottom: 6px;
 }
+
+/* An autumn colour per project */
+.case-study                          { --label-color: var(--clay); }
+.project-grid .card:nth-child(1)     { --label-color: var(--plum); }
+.project-grid .card:nth-child(2)     { --label-color: var(--sage); }
+.publication                         { --label-color: var(--ochre); }
 
 .project-summary {
   font-size: 1.0625rem;
 }
 
-/* HRMS: the featured case study, with a turquoise edge on the left */
+/* HRMS: the featured case study, with a gradient edge on the left */
 .case-study {
-  padding: 28px 24px;
+  position: relative;
+  padding: 28px 24px 28px 30px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-bright);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.case-study::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent), var(--clay));
 }
 
 .case-study h3 {
@@ -930,7 +1036,7 @@ h4 {
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--accent);
+  color: var(--sage);
   font-weight: 700;
 }
 
@@ -945,7 +1051,7 @@ h4 {
 }
 
 .decisions li::marker {
-  color: var(--accent);
+  color: var(--clay);
   font-weight: 700;
 }
 
