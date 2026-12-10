@@ -90,7 +90,7 @@
         ease: 'back.out(1.7)', clearProps: 'transform'
       }, 0.8)
       .from('.hero-actions .btn', { y: 20, opacity: 0, stagger: 0.08, clearProps: 'transform' }, 0.9)
-      .from('.stack-strip li', { y: 12, opacity: 0, stagger: 0.05, duration: 0.5 }, 1.0);
+      .from('.tech-band', { opacity: 0, duration: 0.8 }, 1.0);
 
     // The "from" states above are now applied, so the CSS hiding can go
     root.classList.remove('motion');

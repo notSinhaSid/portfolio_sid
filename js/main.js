@@ -175,9 +175,9 @@ function setupReveal(selector, style, gap) {
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
   setupReveal('.section-head > *', 'reveal-left', 100);
-  setupReveal('.skill-group .tags li', 'reveal-pop', 35);
+  setupReveal('.skill-list .level', 'reveal-pop', 30);
   setupReveal([
-    '.about-text p', '.facts',
+    '.stats li', '.about-text p', '.facts', '.process li', '.skill-card', '.journey li',
     '.case-study', '.case-block', '.project-grid .card',
     '.publication', '.contact-form', '.contact-links li'
   ].join(', '), '', 100);

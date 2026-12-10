@@ -647,7 +647,7 @@ a {
 .motion .hero-text,
 .motion .hero-visual,
 .motion .hero-actions,
-.motion .stack-strip {
+.motion .tech-band {
   opacity: 0;
 }
 
@@ -768,32 +768,135 @@ a {
   gap: 12px;
 }
 
-.stack-strip {
-  grid-column: 1 / -1;
-  margin-top: 24px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-  text-align: center;
+/* ----- Stats row: four numbers in one bordered box -----
+   The thin dividers are a trick: the box's background is the border
+   colour, and the 1px gap between cells lets it show through. */
+.stats {
+  grid-column: 1 / -1;      /* full width of the hero grid */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 x 2 on phones */
+  gap: 1px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;         /* keeps the cells inside the round corners */
 }
 
-.stack-label {
-  margin-bottom: 14px;
-  font-size: 0.8125rem;
+@media (min-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);   /* one row on wide screens */
+  }
+}
+
+.stats li {
+  padding: clamp(18px, 2.4vw, 32px);
+  background: var(--surface);
+}
+
+.stat-num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* The highlighted part, styled like the italic words in the headline */
+.stat-num em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--accent);     /* fallback if gradient text is not supported */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;    /* stops the italic tail being clipped */
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--muted);
 }
 
-.stack-strip ul {
+/* ----- Tech band: tilted strip that scrolls sideways -----
+   Wider than the screen (110vw) so the tilted corners never show;
+   body's "overflow-x: clip" hides the extra width. */
+.tech-band {
+  grid-column: 1 / -1;
+  width: 110vw;
+  margin: 40px 0 16px calc(50% - 55vw);   /* centre it on the screen */
+  padding: 14px 0;
+  background: var(--grad-strong);
+  color: var(--on-strong);
+  rotate: -2deg;            /* "rotate", not "transform": GSAP fades this in */
+  overflow: hidden;
+  box-shadow: 0 12px 32px var(--glow);
+}
+
+/* Both copies of the list side by side, moving left together */
+.tech-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 44px;
+  width: max-content;
+  animation: band-scroll 45s linear infinite;
+}
+
+/* Hovering stops it, so a visitor can read a word */
+.tech-band:hover .tech-track {
+  animation-play-state: paused;
+}
+
+/* Moving by half the track = exactly one copy, so the loop is seamless */
+@keyframes band-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.tech-band ul {
+  display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A star after every item (the last one too, so the copies join
+   neatly). The "/ ''" part tells screen readers to skip the star. */
+.tech-band li::after {
+  content: "✦" / "";
+  margin: 0 28px;
+  opacity: 0.6;
+}
+
+/* No scrolling for people who turned animations off: one still,
+   centred copy that wraps onto more lines if needed */
+@media (prefers-reduced-motion: reduce) {
+  .tech-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .tech-band ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+    padding: 0 9vw;         /* keep words inside the visible part of the band */
+  }
+
+  .tech-band ul[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -806,9 +909,16 @@ a {
     padding: 6px 10px;
   }
 
-  .stack-strip ul {
-    gap: 10px 24px;
-    font-size: 1rem;
+  .tech-band {
+    padding: 10px 0;
+  }
+
+  .tech-band ul {
+    font-size: 0.8125rem;
+  }
+
+  .tech-band li::after {
+    margin: 0 18px;
   }
 }
 
@@ -1040,33 +1150,186 @@ h4 {
 }
 
 
+/* ---------- 8b. How I work ---------- */
+
+/* Four step cards: one column on small phones, 2 x 2 from 560px */
+.process {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.process li {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Small "01" pill */
+.process-num {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.process h3 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.process p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* The last step, "Test", is the one this site is about: highlight it
+   with the same gradient as the main button */
+.process li:last-child {
+  background: var(--grad-strong);
+  color: var(--on-strong);
+  border-color: transparent;
+  box-shadow: 0 12px 32px var(--glow);
+}
+
+.process li:last-child p,
+.process li:last-child .process-num {
+  color: inherit;
+}
+
+.process li:last-child .process-num {
+  border-color: currentColor;
+}
+
+
 /* ---------- 9. Skills + tags ---------- */
 
-.skill-groups {
-  display: grid;
-  gap: 24px;
+/* Legend above the cards: what each badge means */
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
-.skill-group h3 {
+.skill-legend .level {
+  margin-right: 6px;
+}
+
+/* Cards: one column on phones, 2 x 2 from 640px */
+.skill-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .skill-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Each card has a soft glow of its own colour in the top-left corner */
+.skill-card {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(260px circle at 0 0, color-mix(in srgb, var(--card-color) 14%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.skill-card:nth-child(1) { --card-color: var(--accent); }
+.skill-card:nth-child(2) { --card-color: var(--clay); }
+.skill-card:nth-child(3) { --card-color: var(--sage); }
+.skill-card:nth-child(4) { --card-color: var(--plum); }
+
+.skill-card h3 {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-color);
+}
+
+.skill-card-num {
+  margin-right: 6px;
+  opacity: 0.7;
+}
+
+/* One row per skill: name on the left, badge on the right,
+   with a thin line between rows */
+.skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1rem;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
 }
 
-/* Coloured dot before each skill group title */
-.skill-group h3::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--group-color, var(--accent));
+.skill-card-note {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
-.skill-group:nth-child(1) { --group-color: var(--accent); }
-.skill-group:nth-child(2) { --group-color: var(--ochre); }
-.skill-group:nth-child(3) { --group-color: var(--sage); }
+/* Level badges */
+.level {
+  flex-shrink: 0;           /* never squashed by a long skill name */
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.level-comfortable {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.level-learning {
+  color: var(--sage);
+  border-style: dashed;     /* dashed = still in progress */
+  border-color: var(--sage);
+}
+
+.level-background {
+  border-style: dotted;
+}
 
 /* Tags: small rounded labels, used for skills and tech stacks */
 .tags {
@@ -1088,13 +1351,6 @@ h4 {
   border-radius: 6px;
 }
 
-/* Main skills get the accent tint */
-.tags-strong li {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: transparent;
-  font-weight: 600;
-}
 
 
 /* ---------- 10. Projects ---------- */
@@ -1282,6 +1538,150 @@ h4 {
 }
 
 
+/* ---------- 10b. Journey timeline ----------
+   Phones: steps go down a vertical line on the left.
+   Wide screens: steps sit in a row along a horizontal line.
+   The line is drawn by each step's ::before, so it always
+   reaches the next step whatever the layout. */
+
+.journey {
+  display: grid;
+  gap: 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey li {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* Vertical line: from this dot down to the next one */
+.journey li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: -36px;            /* through the 28px gap to the next dot */
+  width: 2px;
+  background: var(--accent);
+  opacity: 0.35;
+}
+
+.journey li:last-child::before {
+  display: none;
+}
+
+/* The line towards "Next" is dashed: it hasn't happened yet */
+.journey li.is-now::before {
+  background: none;
+  border-left: 2px dashed var(--accent);
+}
+
+.journey-dot {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);   /* small gap between dot and line */
+  box-sizing: content-box;
+  margin: -3px 0 0 -3px;
+}
+
+/* "Now": brighter dot with a soft pulse */
+.is-now .journey-dot {
+  background: var(--accent-bright);
+  animation: journey-pulse 2.2s ease-out infinite;
+}
+
+@keyframes journey-pulse {
+  from { box-shadow: 0 0 0 0 var(--accent-bright); }
+  to   { box-shadow: 0 0 0 10px transparent; }
+}
+
+/* "Next": hollow dot */
+.is-next .journey-dot {
+  background: var(--bg);
+  outline: 2px solid var(--muted);
+  outline-offset: -5px;
+}
+
+.journey-when {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.is-now .journey-when {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.journey h3 {
+  margin-bottom: 6px;
+  font-size: 1.0625rem;
+}
+
+.journey p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The Udemy course: present, but quiet */
+.journey .journey-aside {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Wide screens: seven steps in a row */
+@media (min-width: 1200px) {
+  .journey {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .journey li {
+    padding: 36px 0 0;
+  }
+
+  /* Horizontal line: from this dot across to the next one */
+  .journey li::before {
+    left: 8px;
+    right: -32px;           /* through the 24px gap to the next dot */
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .journey li.is-now::before {
+    border-left: 0;
+    border-top: 2px dashed var(--accent);
+  }
+
+  .journey-dot {
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-now .journey-dot {
+    animation: none;
+    box-shadow: 0 0 0 4px var(--glow);
+  }
+}
+
+
 /* ---------- 11. Publication ---------- */
 
 .publication h3 {
@@ -1291,6 +1691,53 @@ h4 {
 
 
 /* ---------- 12. Contact ---------- */
+
+/* Call-to-action panel at the top of the section */
+.cta-panel {
+  position: relative;
+  margin-bottom: 40px;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px);
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;         /* keeps the glows inside the round corners */
+  background:
+    radial-gradient(480px circle at 0% 100%, color-mix(in srgb, var(--accent-bright) 22%, transparent), transparent 70%),
+    radial-gradient(520px circle at 100% 0%, color-mix(in srgb, var(--clay) 22%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.cta-panel h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* "solid." matches the italic words in the hero headline */
+.cta-panel h2 em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--accent);     /* fallback if gradient text is not supported */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;    /* stops the italic tail being clipped */
+}
+
+.cta-text {
+  max-width: 34em;
+  margin: 0 auto 28px;
+  color: var(--muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 
 .contact-grid {
   display: grid;
@@ -1458,7 +1905,7 @@ h4 {
   transform: translateX(-30px);
 }
 
-/* Skill tags pop up, overshooting a little */
+/* Skill level badges pop up, overshooting a little */
 .reveal-pop {
   transform: translateY(14px) scale(0.9);
   transition-duration: 0.55s;

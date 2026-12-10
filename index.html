@@ -231,17 +231,65 @@
         </a>
       </div>
 
-      <!-- Strip of the main tools (instead of company logos) -->
-      <div class="stack-strip">
-        <p class="stack-label">Built with</p>
-        <ul>
-          <li>PHP</li>
-          <li>Laravel</li>
-          <li>MySQL</li>
-          <li>Sanctum</li>
-          <li>Docker</li>
-          <li>Git</li>
-        </ul>
+      <!-- Stats row. Only verified numbers: keep 72 / 330 in step with the
+           HRMS terminal further down (as of 4 Dec 2026).
+           The <em> part of each number gets the accent gradient. -->
+      <ul class="stats" aria-label="At a glance">
+        <li>
+          <span class="stat-num">7<em>2</em></span>
+          <span class="stat-label">Feature tests guarding the HRMS</span>
+        </li>
+        <li>
+          <span class="stat-num">33<em>0</em></span>
+          <span class="stat-label">Assertions in those tests</span>
+        </li>
+        <li>
+          <span class="stat-num">L<em>13</em></span>
+          <span class="stat-label">Laravel version in my recent builds</span>
+        </li>
+        <li>
+          <span class="stat-num">20<em>23</em></span>
+          <span class="stat-label">Research published by Springer</span>
+        </li>
+      </ul>
+
+      <!-- Tech band: a slightly tilted strip that scrolls sideways.
+           The list is written twice so the loop has no gap: when the
+           first copy has scrolled away, the second is exactly in its place.
+           Screen readers only get the first copy (the second is aria-hidden). -->
+      <div class="tech-band">
+        <div class="tech-track">
+          <ul aria-label="Tech I build with">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>MySQL</li>
+            <li>PDO</li>
+            <li>REST APIs</li>
+            <li>Sanctum</li>
+            <li>Blade</li>
+            <li>PHPUnit</li>
+            <li>Bootstrap 5</li>
+            <li>Tailwind CSS</li>
+            <li>Alpine.js</li>
+            <li>Docker</li>
+            <li>Git</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>MySQL</li>
+            <li>PDO</li>
+            <li>REST APIs</li>
+            <li>Sanctum</li>
+            <li>Blade</li>
+            <li>PHPUnit</li>
+            <li>Bootstrap 5</li>
+            <li>Tailwind CSS</li>
+            <li>Alpine.js</li>
+            <li>Docker</li>
+            <li>Git</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -296,47 +344,110 @@
       </div>
     </section>
 
+    <!-- ============ HOW I WORK ============ -->
+    <section id="process" class="section container" aria-labelledby="process-title">
+      <div class="section-head">
+        <p class="eyebrow">// 02</p>
+        <h2 id="process-title">How I work</h2>
+      </div>
+
+      <div class="section-body">
+        <p class="section-intro">
+          Clean inside, friendly outside. I care about the parts nobody sees: tidy models,
+          honest tests and APIs that say "no" politely, so the parts everyone sees just work.
+        </p>
+
+        <!-- <ol> because the steps happen in order. The "01" badges are only
+             decoration (aria-hidden): screen readers already announce the numbers. -->
+        <ol class="process">
+          <li>
+            <span class="process-num" aria-hidden="true">01</span>
+            <h3>Understand</h3>
+            <p>Read the problem, the users and the edge cases before the first migration.</p>
+          </li>
+          <li>
+            <span class="process-num" aria-hidden="true">02</span>
+            <h3>Model</h3>
+            <p>Design tables, relations and roles so the data tells the truth.</p>
+          </li>
+          <li>
+            <span class="process-num" aria-hidden="true">03</span>
+            <h3>Build</h3>
+            <p>Laravel, Blade and MySQL: clean controllers, small services.</p>
+          </li>
+          <li>
+            <span class="process-num" aria-hidden="true">04</span>
+            <h3>Test</h3>
+            <p>Feature tests until it stops breaking. Then it feels satisfying.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section container" aria-labelledby="skills-title">
       <div class="section-head">
-        <p class="eyebrow">// 02</p>
+        <p class="eyebrow">// 03</p>
         <h2 id="skills-title">Skills</h2>
       </div>
 
       <div class="section-body">
 
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>Comfortable with</h3>
-          <ul class="tags tags-strong">
-            <li>PHP</li>
-            <li>Laravel</li>
-            <li>MySQL</li>
-            <li>PDO</li>
-            <li>REST APIs</li>
-            <li>Sanctum</li>
-            <li>Git</li>
-            <li>Bootstrap 5</li>
+      <!-- What the level badges mean. Levels come from the brief:
+           "Comfortable with", "Also used" and "Currently learning".
+           Skills only seen in projects or the resume are "Used". -->
+      <ul class="skill-legend" aria-label="What the levels mean">
+        <li><span class="level level-comfortable">Comfortable</span> confident building with it</li>
+        <li><span class="level level-used">Used</span> used it in a real project</li>
+        <li><span class="level level-learning">Learning</span> studying it now</li>
+      </ul>
+
+      <div class="skill-cards">
+        <div class="skill-card">
+          <h3><span class="skill-card-num" aria-hidden="true">01</span> Backend &amp; data</h3>
+          <ul class="skill-list">
+            <li>PHP <span class="level level-comfortable">Comfortable</span></li>
+            <li>Laravel <span class="level level-comfortable">Comfortable</span></li>
+            <li>MySQL <span class="level level-comfortable">Comfortable</span></li>
+            <li>PDO <span class="level level-comfortable">Comfortable</span></li>
+            <li>REST APIs <span class="level level-comfortable">Comfortable</span></li>
+            <li>Sanctum <span class="level level-comfortable">Comfortable</span></li>
+            <li>MongoDB <span class="level level-learning">Learning</span></li>
           </ul>
         </div>
 
-        <div class="skill-group">
-          <h3>Also used</h3>
-          <ul class="tags">
-            <li>Tailwind CSS</li>
-            <li>jQuery / AJAX</li>
-            <li>Bruno</li>
-            <li>Postman</li>
+        <div class="skill-card">
+          <h3><span class="skill-card-num" aria-hidden="true">02</span> Frontend</h3>
+          <ul class="skill-list">
+            <li>Bootstrap 5 <span class="level level-comfortable">Comfortable</span></li>
+            <li>Blade <span class="level level-used">Used</span></li>
+            <li>Tailwind CSS <span class="level level-used">Used</span></li>
+            <li>Alpine.js <span class="level level-used">Used</span></li>
+            <li>jQuery / AJAX <span class="level level-used">Used</span></li>
+            <li>JavaScript <span class="level level-learning">Learning</span></li>
           </ul>
         </div>
 
-        <div class="skill-group">
-          <h3>Currently learning</h3>
-          <ul class="tags">
-            <li>MongoDB</li>
-            <li>JavaScript</li>
+        <div class="skill-card">
+          <h3><span class="skill-card-num" aria-hidden="true">03</span> Testing &amp; tools</h3>
+          <ul class="skill-list">
+            <li>Git <span class="level level-comfortable">Comfortable</span></li>
+            <li>PHPUnit <span class="level level-used">Used</span></li>
+            <li>Docker <span class="level level-used">Used</span></li>
+            <li>Postman <span class="level level-used">Used</span></li>
+            <li>Bruno <span class="level level-used">Used</span></li>
           </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3><span class="skill-card-num" aria-hidden="true">04</span> Other languages</h3>
+          <ul class="skill-list">
+            <li>Java <span class="level level-background">Background</span></li>
+            <li>Python <span class="level level-background">Background</span></li>
+            <li>C / C++ <span class="level level-background">Background</span></li>
+          </ul>
+          <p class="skill-card-note">From my diploma and BTech.</p>
         </div>
       </div>
       </div>
@@ -346,7 +457,7 @@
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section section-stacked container" aria-labelledby="projects-title">
       <div class="section-head">
-        <p class="eyebrow">// 03</p>
+        <p class="eyebrow">// 04</p>
         <h2 id="projects-title">Projects</h2>
       </div>
 
@@ -495,10 +606,68 @@
     </section>
 
 
+    <!-- ============ JOURNEY ============ -->
+    <!-- Dates and places come from the resume. Wide screens: a row of
+         steps along a line. Phones: the same steps down a vertical line. -->
+    <section id="journey" class="section section-stacked container" aria-labelledby="journey-title">
+      <div class="section-head">
+        <p class="eyebrow">// 05</p>
+        <h2 id="journey-title">The journey so far</h2>
+        <p class="section-intro">From a computer science diploma to Laravel apps with feature tests.</p>
+      </div>
+
+      <ol class="journey">
+        <li>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">2019 – 2022</p>
+          <h3>Diploma in Computer Science</h3>
+          <p>Dr. B.C. Roy Polytechnic College, Durgapur.</p>
+        </li>
+        <li>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">2022 – 2025</p>
+          <h3>BTech</h3>
+          <p>Bengal College of Engineering and Technology. Java and Python, and a
+            Springer publication in 2023.</p>
+        </li>
+        <li>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">2024</p>
+          <h3>First PHP &amp; MySQL</h3>
+          <p>Industrial training at Ardent Computech, and a Tour and Travel Management System.</p>
+        </li>
+        <li>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">Nov 2025 –</p>
+          <h3>Webskitter Academy</h3>
+          <p>Professional Web Development Program: PHP, Laravel, MySQL and REST APIs.</p>
+          <p class="journey-aside">Alongside: a Udemy web development course.</p>
+        </li>
+        <li>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">2026</p>
+          <h3>Plain PHP, then Laravel</h3>
+          <p>BlogCMS in core PHP, then Recrivo: a multi-tenant recruitment CRM in Laravel 13.</p>
+        </li>
+        <li class="is-now">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">Now</p>
+          <h3>HRMS internship</h3>
+          <p>Role-based access, attendance rules and 72 feature tests.</p>
+        </li>
+        <li class="is-next">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <p class="journey-when">Next</p>
+          <h3>Backend developer role</h3>
+          <p>Joining a team that builds with PHP and Laravel.</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ============ PUBLICATION ============ -->
     <section id="publication" class="section container" aria-labelledby="publication-title">
       <div class="section-head">
-        <p class="eyebrow">// 04</p>
+        <p class="eyebrow">// 06</p>
         <h2 id="publication-title">Publication</h2>
       </div>
 
@@ -521,17 +690,29 @@
 
 
     <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section container" aria-labelledby="contact-title">
-      <div class="section-head">
-        <p class="eyebrow">// 05</p>
-        <h2 id="contact-title">Get in touch</h2>
+    <section id="contact" class="section section-stacked container" aria-labelledby="contact-title">
+
+      <!-- Call-to-action panel: the section's heading, with two soft
+           glows behind it (blue on the left, clay on the right) -->
+      <div class="cta-panel section-head">
+        <p class="eyebrow">// 07</p>
+        <h2 id="contact-title">Let's build something <em>solid.</em></h2>
+        <p class="cta-text">
+          Open to PHP &amp; Laravel developer roles and internships.
+          Send me a message below, or reach me on LinkedIn.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#contact-form">
+            Send a message
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/siddhartha-sinha-98a4a322b/" rel="noopener">LinkedIn</a>
+        </div>
       </div>
 
       <div class="section-body">
-      <p class="section-intro">
-        Hiring for a backend or Laravel role? Send me a message, or email me directly.
-      </p>
-
       <div class="contact-grid">
         <!--
           Netlify Forms: Netlify finds this form when the site is deployed
@@ -539,7 +720,7 @@
           The hidden "bot-field" is a trap: people never see it,
           spam bots fill it in, and Netlify throws those messages away.
         -->
-        <form class="contact-form" name="contact" method="POST" action="/thanks.html"
+        <form id="contact-form" class="contact-form" name="contact" method="POST" action="/thanks.html"
               data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact">
           <p class="visually-hidden">

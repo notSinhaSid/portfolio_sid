@@ -55,7 +55,12 @@ no build step. I want to be able to read and edit the code myself.
 - Code: https://github.com/notSinhaSid/Recruitment_CRM_project
 - Note: built with AI guidance. TODO: list the parts I can explain confidently
 
-### 3. Blog REST API (learning project)
+### BlogCMS (separate from the Blog REST API below)
+- Full project: multi-author blog in plain PHP 8, PDO, MySQL, Bootstrap 5.
+  Same project as "Personal Blog Platform" on the resume (2026/03 – 2026/06)
+- Live on the web. TODO: live link and GitHub link
+
+### 3. Blog REST API (learning project, API only)
 - Stack: Laravel 13, Sanctum, MySQL
 - Features: versioned API, policies, tags (many-to-many), rate limiting,
   service and repository layers, third-party content moderation on post creation
